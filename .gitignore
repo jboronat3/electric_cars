@@ -7,3 +7,6 @@
 Thumbs.db
 node_modules/
 _site/
+
+# Configuración local de Claude Code
+.claude/
