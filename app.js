@@ -11,9 +11,11 @@
 
   const TIPOS = {
     electrico: { nombre: "Eléctrico", icono: "⚡" },
-    hibrido: { nombre: "Híbrido enchufable", icono: "🔌" },
+    hibrido: { nombre: "Híbrido enchufable", icono: "🔌", oculto: true },
     gasolina: { nombre: "Gasolina", icono: "⛽" },
   };
+  // Los tipos ocultos no se ofrecen en la lista; sus modelos siguen en modelos.js.
+  const TIPOS_VISIBLES = Object.keys(TIPOS).filter((t) => !TIPOS[t].oculto);
   const ESTADOS = { nuevo: "Nuevo", usado: "Segunda mano" };
   const VENDEDORES = { particular: "Particular (pagas ITP)", concesionario: "Concesionario" };
 
@@ -197,12 +199,12 @@
 
   function estadoPorDefecto() {
     estado = estadoVacio();
-    for (const [tipo, est, base] of [
+    for (const [tipo, est, base, idModelo] of [
       ["electrico", "nuevo"],
-      ["hibrido", "nuevo"],
       ["gasolina", "nuevo"],
+      ["electrico", "nuevo", {}, "geely-e5"],
       ["electrico", "usado", { anioMatriculacion: ANIO_ACTUAL - 3, kmActuales: 45000 }],
-    ]) estado.coches.push(nuevoCoche(tipo, est, base));
+    ]) estado.coches.push(nuevoCoche(tipo, est, base, idModelo));
     estado.referencia = primerGasolina();
     estado.compensa.coche = estado.coches[0].id;
   }
@@ -218,7 +220,7 @@
       ["electrico", "mg4-51"],
       ["electrico", "kia-e-niro-64"],
       ["electrico", "mazda-mx30"],
-      ["hibrido", "kia-niro-phev"],
+      ["electrico", "geely-e5"],
     ]) estado.coches.push(nuevoCoche(tipo, "usado", {}, idModelo));
     estado.referencia = estado.coches[0].id;
     estado.compensa = { coche: estado.coches[1].id, objetivo: 10 };
@@ -235,8 +237,11 @@
   function restaurar() {
     let g;
     try { g = JSON.parse(localStorage.getItem(CLAVE_GUARDADO)); } catch (e) { return false; }
-    if (!g || !Array.isArray(g.coches) || g.coches.length < MIN_COCHES || g.coches.length > MAX_COCHES) return false;
+    if (!g || !Array.isArray(g.coches) || g.coches.length > MAX_COCHES) return false;
     if (!g.coches.every((c) => c && TIPOS[c.tipo])) return false;
+    // Los coches de tipos ocultos se quitan; si quedan pocos, se empieza de cero.
+    g.coches = g.coches.filter((c) => !TIPOS[c.tipo].oculto);
+    if (g.coches.length < MIN_COCHES) return false;
 
     const num = (v, defecto) => (Number.isFinite(Number(v)) && v !== null && v !== "" ? Number(v) : defecto);
     estado = estadoVacio();
@@ -396,7 +401,7 @@
     panel.append(filaCampo(nombre.id, "Nombre", nombre));
 
     const selects = [
-      ["tipo", "Tipo", Object.entries(TIPOS).map(([v, t]) => [v, t.nombre]), coche.tipo],
+      ["tipo", "Tipo", TIPOS_VISIBLES.map((v) => [v, TIPOS[v].nombre]), coche.tipo],
       ["estado", "Estado", Object.entries(ESTADOS), coche.estado],
       ["modelo", "Modelo", [...MODELOS[coche.tipo].map((m) => [m.id, m.nombre]), ["personalizado", "Personalizado"]], coche.modelo],
     ];

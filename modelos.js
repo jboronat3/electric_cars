@@ -53,6 +53,19 @@ window.MODELOS = {
       },
       usado: { anioMatriculacion: 2021, kmActuales: 50000 },
     },
+    {
+      // SUV de 4,61 m, maletero de 461 L, batería LFP de 60,2 kWh (430 km WLTP).
+      // Tarifa 37.490 €, PVP con descuentos de marca 32.490 €; km0 y seminuevos de 2026 por 31.000–35.000 €.
+      // Ayudas a cero: depende del plan vigente y del concesionario.
+      id: "geely-e5",
+      nombre: "Geely E5 Pro 60 kWh",
+      valores: {
+        precio: 32490, ayudas: 0,
+        consumoKwh100: 17,
+        mantenimiento: 300, seguro: 550, impuesto: 25, depreciacion: 20,
+      },
+      usado: { anioMatriculacion: 2026, kmActuales: 8000 },
+    },
   ],
   hibrido: [
     {
