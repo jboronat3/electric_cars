@@ -66,6 +66,31 @@ window.MODELOS = {
       },
       usado: { anioMatriculacion: 2026, kmActuales: 8000 },
     },
+    {
+      // Berlina de 4,78 m, 340 CV, batería de 83,9 kWh (hasta 613 km WLTP). Tarifa 65.550 €.
+      // Usados de 2023 por 37.000–40.000 €; de 2024–2025 por 48.000–53.000 €.
+      // Sin ayudas: pasa del precio máximo de los planes. Seguro y mantenimiento de marca premium.
+      id: "bmw-i4-edrive40",
+      nombre: "BMW i4 eDrive40",
+      valores: {
+        precio: 65550, ayudas: 0,
+        consumoKwh100: 17.5,
+        mantenimiento: 400, seguro: 800, impuesto: 25, depreciacion: 18,
+      },
+      usado: { anioMatriculacion: 2023, kmActuales: 45000 },
+    },
+    {
+      // SUV de 4,30 m, batería de 81,4 kWh (605 km WLTP, unos 450 km reales; 14,9 kWh/100 km homologados).
+      // PVP 38.540 € (tarifa sin ofertas 43.315 €); usados de 2025 por 33.000–34.000 €.
+      id: "kia-ev3-lr-earth",
+      nombre: "Kia EV3 Long Range Earth",
+      valores: {
+        precio: 38540, ayudas: 0,
+        consumoKwh100: 16.5,
+        mantenimiento: 300, seguro: 550, impuesto: 25, depreciacion: 15,
+      },
+      usado: { anioMatriculacion: 2025, kmActuales: 15000 },
+    },
   ],
   hibrido: [
     {

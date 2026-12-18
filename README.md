@@ -25,7 +25,7 @@ Los resultados se recalculan al momento, y los datos se guardan en el navegador 
 
 | Tipo               | Modelo                       |
 |--------------------|------------------------------|
-| Eléctrico          | BYD Dolphin 60 kWh, MG4 51 kWh, Kia e-Niro 64 kWh, Mazda MX-30 35,5 kWh, Geely E5 Pro 60 kWh |
+| Eléctrico          | BYD Dolphin 60 kWh, MG4 51 kWh, Kia e-Niro 64 kWh, Mazda MX-30 35,5 kWh, Geely E5 Pro 60 kWh, BMW i4 eDrive40, Kia EV3 Long Range Earth |
 | Gasolina           | Skoda Octavia 1.5 TSI 150 CV, Skoda Octavia Combi 1.5 TSI 150 CV |
 
 Precios y consumos orientativos de España (octubre 2026); las ayudas son estimaciones. Los modelos sirven de plantilla para coches nuevos y usados; para añadir más, edita `modelos.js`.
